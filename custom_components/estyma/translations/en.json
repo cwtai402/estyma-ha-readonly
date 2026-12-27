@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Estyma – read-only account",
+        "description": "Connect to net.estyma.pl using an observer account.",
+        "data": {
+          "username": "Estyma login",
+          "password": "Password"
+        }
+      },
+      "device": {
+        "title": "Select boiler",
+        "data": {
+          "device_id": "Device"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Estyma – read-only account",
+        "description": "Connect to net.estyma.pl using an observer account.",
+        "data": {
+          "username": "Estyma login",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Login failed or access denied.",
+      "cannot_connect": "Cannot read net.estyma.pl.",
+      "no_devices": "No shared boiler on this account."
+    },
+    "abort": {
+      "already_configured": "Device already configured.",
+      "reauth_successful": "Reauthentication successful."
+    }
+  }
+}
