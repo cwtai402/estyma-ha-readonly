@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Estyma – konto tylko do odczytu",
+        "description": "Połączenie z net.estyma.pl. Użyj osobnego konta obserwatora.",
+        "data": {
+          "username": "Login Estyma",
+          "password": "Hasło"
+        }
+      },
+      "device": {
+        "title": "Wybierz kocioł",
+        "data": {
+          "device_id": "Urządzenie"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Estyma – konto tylko do odczytu",
+        "description": "Połączenie z net.estyma.pl. Użyj osobnego konta obserwatora.",
+        "data": {
+          "username": "Login Estyma",
+          "password": "Hasło"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nie udało się zalogować lub brak uprawnień.",
+      "cannot_connect": "Nie można odczytać danych z net.estyma.pl.",
+      "no_devices": "Konto nie ma udostępnionego kotła."
+    },
+    "abort": {
+      "already_configured": "Urządzenie jest już skonfigurowane.",
+      "reauth_successful": "Ponowne logowanie zakończone."
+    }
+  }
+}
