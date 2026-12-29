@@ -81,9 +81,13 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
             out[key] = number(value, field.unit, field.low, field.high)
         else:
             out[key] = str(value).strip()[:100] if isinstance(value, (str, int, float, bool)) and str(value).strip() not in ("", "---", "-") else None
-    total = out.get("fuel_total")
+    # For this verified installation the portal counters are in tenths of a kg.
+    raw_total = out.get("fuel_total")
+    total = round(raw_total / 10, 3) if raw_total is not None else None
+    out["fuel_total"] = total
     day = raw.get("daystats_data")
     start = number(day.get("pierwszy_pomiar_paliwa"), "kg", 0, 100000000) if isinstance(day, dict) else None
+    start = round(start / 10, 3) if start is not None else None
     if total is not None and start is not None and 0 <= total - start <= 100000:
         out["fuel_today"] = round(total - start, 3)
     else:
