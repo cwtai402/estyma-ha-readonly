@@ -1,4 +1,4 @@
-# Estyma – odczyt dla Home Assistant (0.1.0, pilot)
+# Estyma – odczyt dla Home Assistant (0.1.2, pilot)
 
 Nieoficjalna integracja dla kotła z kontem obserwatora na **https://net.estyma.pl**. Nie jest oficjalnym komponentem producenta. Nie zawiera sterowania, przełączników, usług zapisu, połączeń po CAN ani zmian nastaw. Dane logowania wpisujesz dopiero w ustawieniach Home Assistant. Kod nie wyłącza weryfikacji certyfikatów TLS i nie przesyła danych do żadnej innej domeny. Nie publikuj kopii konfiguracji HA zawierającej hasło.
 
@@ -16,13 +16,23 @@ Nieoficjalna integracja dla kotła z kontem obserwatora na **https://net.estyma.
 4. Ustawienia → Urządzenia i usługi → Dodaj integrację → **Estyma (tylko odczyt)**. Wpisz login i hasło do konta obserwatora portalu net.estyma.pl (nie główne hasło administratora). W przypadku wielu urządzeń wybierz kocioł. Nie zmieniaj uprawnień kotła.
 5. Porównaj stan i przynajmniej trzy temperatury z aktualnym panelem net.estyma.pl, oraz licznik pelletu i dzisiejsze zużycie. Jeśli nie zgadzają się lub sensory nie działają, odinstaluj integrację i skontaktuj się ze mną, nie podłączaj żadnej automatyki do tych sensorów.
 
+## Aktualizacja 0.1.2
+
+- Automatyczne odnowienie sesji po błędach odczytu, bez ręcznego przeładowywania.
+- Niepowodzenia przejściowe: ponowienia co 2, 4, 8, 16 i do 30 minut (lub później, zgodnie z Retry-After serwera); po sukcesie powrót do 120 s. Jawne HTTP 401 podczas logowania wymaga ponownego uwierzytelnienia.
+- Dziennik rozróżnia status HTTP, nieprawidłowy format danych, przeterminowaną próbkę i błędy transportu; nie zapisuje haseł ani surowych danych.
+- Przywrócono potwierdzony na instalacji testowej przelicznik pelletu: liczniki portalu dzielone przez 10, bez zmieniania pozostałych pomiarów. Na innych sterownikach należy sprawdzić jednostkę z panelem.
+- Nazwy, unikalne identyfikatory i konfiguracja istniejących encji pozostają bez zmian.
+
+Zaktualizuj istniejącą integrację z Marketplace/HACS, zrestartuj HA i nie usuwaj konfiguracji urządzenia. Przy instalacji ręcznej zrób kopię konfiguracji i podmień tylko katalog integracji. Dane historyczne HA pozostają w Recorder; stare zawyżone próbki nie są automatycznie przeliczane.
+
 ## Parametry
 
 Odczyt co 120 s: temperatura kotła, powrotu, zadana, spalin i zewnętrzna, moc palnika (procent, nie kW), stan palnika i pompy, temperatura bufora góra/dół ze sterownika kotła (jeżeli dostępne), liczniki pelletu (szacunki sterownika, nie fizyczny pomiar), stan zasobnika i liczba alarmów. Nieobecny/nierozpoznany parametr jest niedostępny, również gdy ostatnia telemetria liczy 5 minut lub więcej. Nie doliczać tych wartości do licznika prądu. Sposób historycznego rozliczenia pelletu wymaga potwierdzenia wartości liczników z portalem.
 
 ## Status testów i ograniczenia
 
-Testowano składnię Python oraz 7 lokalnych testów jednostkowych klienta z symulowanymi odpowiedziami: login, odczyt, uprawnienia, wygaśnięcie sesji, błędne wartości i stare próbki. Rzeczywiste logowanie kotła, działanie integracji na konkretnej wersji HA OS i zgodność formatu danych tego konta nie były jeszcze przetestowane. To jest pilot, nie gotowa certyfikowana integracja. Nie używać jako zabezpieczenia kotłowni. Nie zmieniać nastaw ani zezwalać na sterowanie. W przypadku innego formatu telemetrii integracja celowo nie pokaże niepewnej wartości.
+Testy offline obejmują wygaśnięcie sesji, błędy HTTP, timeout, błędny JSON, ograniczenie liczby prób logowania, powrót odczytów, przelicznik pelletu i stare próbki. Aktualizacja wymaga próby na działającej instalacji HA; testy z symulowanymi odpowiedziami nie zastępują testu serwera. To jest pilot, nie gotowa certyfikowana integracja. Nie używać jako zabezpieczenia kotłowni. Nie zmieniać nastaw ani zezwalać na sterowanie. W przypadku innego formatu telemetrii integracja celowo nie pokaże niepewnej wartości.
 
 ## Odinstalowanie
 
